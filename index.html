@@ -4,68 +4,113 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#17365d">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="./manifest.webmanifest">
 <title>Ricerche Comuni Realized</title>
 <style>
-:root{font-family:Arial,Helvetica,sans-serif;color:#172033;background:#eaf0f6}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(145deg,#eaf0f6 0%,#f7f9fc 52%,#e3ebf3 100%)}
-header{background:#17365d;color:white;padding:24px 18px}
-.wrap{width:min(720px,100%);margin:auto}
-.brand{font-size:13px;letter-spacing:1.5px;opacity:.85;font-weight:bold}
-h1{font-size:clamp(25px,5vw,36px);margin:8px 0 4px}
-.sub{opacity:.85;font-size:15px}
-main{padding:26px 18px;flex:1}
-.panel{background:white;border:1px solid #e1e7ef;border-radius:16px;padding:22px;box-shadow:0 8px 24px #102a430d}
-label{display:block;font-weight:700;margin-bottom:9px}
-input{width:100%;font-size:18px;padding:15px;border:1px solid #bdc8d6;border-radius:10px;outline:none}
-input:focus{border-color:#2764a5;box-shadow:0 0 0 3px #2764a51c}
-button{width:100%;border:0;border-radius:10px;padding:15px 18px;font-size:16px;font-weight:700;cursor:pointer;margin-top:13px}
-.primary{background:#17365d;color:#fff}.secondary{background:#e9eef5;color:#17365d}
-.note{font-size:13px;color:#586579;line-height:1.5;margin:16px 2px 0}
-.status{min-height:24px;font-size:13px;color:#23633b;margin-top:10px;display:flex;align-items:center;gap:8px}.hourglass{display:inline-block;font-size:17px;animation:hourglass-turn 1.1s ease-in-out infinite}@keyframes hourglass-turn{0%,40%{transform:rotate(0deg)}60%,100%{transform:rotate(180deg)}}body.busy,body.busy *{cursor:progress!important}
-footer{text-align:center;color:#778397;font-size:12px;padding:18px}
+:root{font-family:Arial,Helvetica,sans-serif;color:#182438;background:#edf2f7}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#eaf0f6,#f8fafc 55%,#e3ebf3)}
+header{background:#17365d;color:#fff;padding:23px 18px}.wrap{width:min(900px,100%);margin:auto}
+.brand{font-size:12px;letter-spacing:2px;font-weight:bold;opacity:.85}h1{font-size:clamp(25px,5vw,35px);margin:8px 0 5px}.sub{font-size:14px;opacity:.88;line-height:1.45}
+main{padding:22px 16px 36px}.panel{background:#fff;border:1px solid #dfe6ef;border-radius:16px;padding:20px;margin:0 0 16px;box-shadow:0 7px 22px #102a430b}
+h2{font-size:18px;margin:0 0 14px;color:#17365d}.step{font-size:11px;letter-spacing:1px;color:#718096;font-weight:bold;margin-bottom:6px}
+label{display:block;font-weight:bold;margin:0 0 8px}input,textarea{width:100%;font:16px Arial;padding:13px;border:1px solid #bac7d6;border-radius:10px;background:#fff;color:#182438}textarea{min-height:190px;resize:vertical;line-height:1.5}
+button{border:0;border-radius:10px;padding:13px 16px;font-size:15px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}.primary{background:#17365d;color:#fff}.secondary{background:#e8eef5;color:#17365d}.green{background:#e5f4e9;color:#205c35}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1 1 160px}
+.note{font-size:13px;color:#637187;line-height:1.55;margin:12px 0 0}.status{min-height:22px;color:#23633b;font-size:13px;margin-top:10px;display:flex;align-items:center;gap:8px}
+.hourglass{display:inline-block;animation:turn 1.1s ease-in-out infinite}@keyframes turn{50%{transform:rotate(180deg)}}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid #dce3ec;padding:10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#edf3f9;color:#17365d}td:first-child{font-weight:bold;width:34%;color:#34445a}
+.table-wrap{overflow-x:auto}.hidden{display:none}.pill{display:inline-block;background:#eaf0f6;color:#294766;border-radius:30px;padding:5px 9px;font-size:12px}
+footer{text-align:center;color:#7a8798;font-size:12px;padding:18px}
+@media(max-width:560px){.panel{padding:16px}td,th{padding:8px;font-size:13px}td:first-child{width:40%}}
+@media print{body{background:#fff}header{padding:12px 0;background:#fff;color:#17365d}header .sub{color:#334}.no-print,#inputPanel{display:none!important}main{padding:0}.panel{box-shadow:none;border:0;padding:0}.table-wrap{overflow:visible}table{font-size:11px}td,th{padding:6px;break-inside:avoid}footer{display:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<div class="brand">REALIZED</div>
-<h1>Ricerche Comuni</h1>
-<div class="sub">Ricerca rapida delle informazioni energetiche della Pubblica Amministrazione</div>
+<div class="brand">REALIZED</div><h1>RICERCHE COMUNI</h1>
+<div class="sub">Analisi energetica e amministrativa della Pubblica Amministrazione</div>
 </div></header>
-<main><div class="wrap"><section class="panel">
-<label for="comune">Inserisci il Comune</label>
-<input id="comune" type="text" placeholder="Es. Minturno" autocomplete="address-level2">
-<button class="primary" id="search">Prepara ricerca con ChatGPT</button>
-<button class="secondary" id="copy">Copia richiesta</button>
+<main class="wrap">
+<section class="panel" id="inputPanel">
+<div class="step">01 · AVVIO</div><h2>Seleziona il Comune</h2>
+<label for="comune">Nome del Comune</label>
+<input id="comune" type="text" placeholder="Es. Minturno" autocomplete="off">
+<div class="actions"><button class="primary" id="prepare">Prepara ricerca completa</button><button class="secondary" id="copyPrompt">Copia richiesta</button></div>
 <div class="status" id="status" aria-live="polite"></div>
-<p class="note">La ricerca si svolge in ChatGPT. Dopo aver copiato la richiesta, apri ChatGPT, incollala e inviala. Da lì potrai condividere il risultato tramite WhatsApp, email o altre app.</p>
-</section></div></main>
-<footer>RICERCHE COMUNI REALIZED · Applicazione leggera, senza registrazione</footer>
+<p class="note">La richiesta completa è già preimpostata con tutte le voci e i criteri Realized. Copiala e inviala in ChatGPT; poi incolla qui la risposta per visualizzarla ed esportarla.</p>
+</section>
+<section class="panel" id="promptPanel">
+<div class="step">02 · RICHIESTA PREIMPOSTATA</div><h2>Richiesta di ricerca</h2>
+<textarea id="prompt" readonly placeholder="Inserisci un Comune e premi “Prepara ricerca completa”."></textarea>
+<div class="actions"><button class="secondary" id="copyPrompt2">Copia richiesta</button><button class="secondary" id="openChat">Apri ChatGPT</button></div>
+</section>
+<section class="panel">
+<div class="step">03 · RISULTATO</div><h2>Incolla il risultato della ricerca</h2>
+<textarea id="resultInput" placeholder="Incolla qui la tabella restituita da ChatGPT. Puoi incollare il testo completo: l'app proverà a riconoscere le righe della tabella."></textarea>
+<div class="actions"><button class="primary" id="showResult">Visualizza risultato</button><button class="secondary" id="clearResult">Svuota</button></div>
+<p class="note">Controlla sempre i dati e le fonti prima di condividere il risultato. Le informazioni non verificate devono restare indicate come “Non reperito” o come stime esplicitamente dichiarate.</p>
+</section>
+<section class="panel hidden" id="outputPanel">
+<div class="step">04 · ESPORTAZIONE E CONDIVISIONE</div><h2 id="resultTitle">Risultato della ricerca</h2>
+<div class="table-wrap" id="tableArea"></div>
+<div class="actions no-print">
+<button class="primary" id="pdf">Esporta PDF / Stampa</button>
+<button class="green" id="whatsapp">Condividi WhatsApp</button>
+<button class="secondary" id="email">Invia email</button>
+<button class="secondary" id="copyResult">Copia risultato</button>
+</div>
+</section>
+</main>
+<footer>RICERCHE COMUNI REALIZED · Strumento gratuito senza registrazione</footer>
 <script>
-const field=document.getElementById('comune');
-const status=document.getElementById('status');
-function promptText(){
- const c=field.value.trim();
- if(!c){status.textContent='Inserisci prima il nome di un Comune.';field.focus();return null;}
- return `Esegui una ricerca approfondita sul Comune di ${c}, Italia, e restituisci esclusivamente una tabella a due colonne, mantenendo esattamente questo ordine e queste voci:\n\nComune\nProvincia\nSindaco\nFornitore energia elettrica\nFornitore gas naturale\nPOD\nPDR\nSpesa annua energia elettrica\nSpesa annua gas\nPopolazione\nSuperficie km²\nResponsabile del servizio\nUfficio\nTelefono referente\nEmail referente\nPEC Comune\nCentralino\n\nCRITERI OBBLIGATORI:\n- Per energia elettrica e gas cerca prima il fornitore attuale; se non reperibile, indica l'ultimo fornitore documentato tramite affidamenti, determine, CIG, liquidazioni, fatture o convenzioni CONSIP/MePA, specificando anno e riferimento. Non confondere il distributore di rete con il venditore della materia prima.\n- Per POD e PDR indica l'ultimo dato documentato; se manca, fornisci una stima orientativa realistica e scrivi chiaramente che è una stima.\n- Per le spese annue, se manca il dato ufficiale, fornisci una stima basata su storicità, dimensione del Comune e dati disponibili, dichiarandola espressamente approssimata.\n- Individua il responsabile del servizio competente, non un nominativo casuale; verifica ruolo e ufficio.\n- Verifica il Sindaco in carica alla data della ricerca.\n- Usa prioritariamente fonti istituzionali e atti pubblici. Non inventare dati, fornitori, incarichi o contatti. Se un dato non è reperibile anche dopo le verifiche, scrivi “Non reperito”.\n- Mantieni la tabella minimale, senza introduzioni né conclusioni.`;
+const fields=["Comune","Provincia","Sindaco","Fornitore energia elettrica","Fornitore gas naturale","POD","PDR","Spesa annua energia elettrica","Spesa annua gas","Popolazione","Superficie km²","Responsabile del servizio","Ufficio","Telefono referente","Email referente","PEC Comune","Centralino"];
+const $=id=>document.getElementById(id);
+let finalText="";
+function buildPrompt(){
+ const c=$("comune").value.trim();
+ if(!c){$("status").textContent="Inserisci prima il nome di un Comune."; $("comune").focus();return ""}
+ const rows=fields.join("\n");
+ return `Esegui una ricerca approfondita e aggiornata sul Comune di ${c}, Italia. Restituisci una tabella a due colonne, esclusivamente con le seguenti voci e nello stesso ordine:\n\n${rows}\n\nCRITERI OBBLIGATORI REALIZED:\n1. Indica il Sindaco attualmente in carica alla data della ricerca.\n2. Per energia elettrica e gas naturale individua prioritariamente il fornitore/venditore attuale del Comune. Se non reperibile, indica l'ultimo fornitore documentato tramite affidamenti, determine, CIG, liquidazioni, fatture, convenzioni CONSIP/MePA o altri atti pubblici, specificando anno e riferimento dell'atto.\n3. Non confondere il distributore di rete con il venditore della materia prima.\n4. Per POD e PDR indica il numero documentato. Se manca, fornisci soltanto una stima orientativa realistica e contrassegnala chiaramente come STIMA.\n5. Per le spese annue elettriche e gas usa dati ufficiali se disponibili; altrimenti stima sulla base di atti, consumi, dimensione del Comune e dati reperibili, dichiarando chiaramente “stima approssimativa”.\n6. Individua il responsabile del servizio competente e il relativo ufficio, verificando ruolo e incarico. Non attribuire nominativi senza riscontro.\n7. Cerca telefono, email e PEC su fonti istituzionali.\n8. Usa prioritariamente sito istituzionale del Comune, Albo Pretorio, Amministrazione Trasparente, BDNCP/ANAC, CONSIP/MePA e atti pubblici.\n9. Non inventare dati, fornitori, incarichi, numeri o contatti. Se il dato non è reperibile dopo le verifiche, scrivi “Non reperito”.\n10. Per ogni fornitore o importo, aggiungi anno e riferimento documentale quando disponibili.\n\nMantieni una tabella minimale a due colonne: VOCE | DATO. Nessuna introduzione o conclusione. Distingui sempre dati verificati, stime e dati non reperiti. Riporta le fonti e i collegamenti essenziali sotto la tabella.`;
 }
-function showBusy(message){document.body.classList.add('busy');status.innerHTML='<span class="hourglass" aria-hidden="true">⌛</span><span>'+message+'</span>'; }
-function hideBusy(){document.body.classList.remove('busy');}
-async function copyPrompt(){
- const p=promptText(); if(!p)return;
- showBusy('Preparazione in corso…');
- try{await navigator.clipboard.writeText(p);hideBusy();status.textContent='Richiesta copiata. Apri ChatGPT e incollala.';}
- catch(e){hideBusy();status.textContent='Seleziona “Prepara ricerca con ChatGPT” per continuare.';}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}
+$("prepare").onclick=async()=>{const p=buildPrompt();if(!p)return;$("prompt").value=p;$("status").innerHTML='<span class="hourglass">⌛</span> Richiesta preparata.';};
+$("copyPrompt").onclick=$("copyPrompt2").onclick=async()=>{const p=$("prompt").value||buildPrompt();if(!p)return;if(await copyText(p))$("status").textContent="Richiesta copiata. Ora apri ChatGPT e incollala.";else $("status").textContent="Copia non riuscita: seleziona il testo e copialo manualmente.";};
+$("openChat").onclick=()=>window.open("https://chatgpt.com/","_blank","noopener");
+function parseResult(raw){
+ let lines=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ let pairs=[];
+ for(const line of lines){
+  let s=line.replace(/^\|/,"").replace(/\|$/,"");
+  if(!s.includes("|"))continue;
+  let parts=s.split("|").map(x=>x.trim().replace(/^[-:]+$/,""));
+  if(parts.length>=2 && !parts.every(x=>/^[-:]+$/.test(x)))pairs.push([parts[0],parts.slice(1).join(" | ")]);
+ }
+ if(pairs.length===0){
+  for(const f of fields){
+   const re=new RegExp("^\\s*"+f.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\s*[:\\-–]\\s*(.+)$","i");
+   const found=lines.find(l=>re.test(l));
+   if(found){const m=found.match(re);pairs.push([f,m[1]])}
+  }
+ }
+ if(pairs.length===0)pairs=[["Testo della ricerca",raw]];
+ return pairs;
 }
-document.getElementById('copy').addEventListener('click',copyPrompt);
-document.getElementById('search').addEventListener('click',async()=>{
- const p=promptText();if(!p)return;
- showBusy('Preparazione della ricerca…');
- try{await navigator.clipboard.writeText(p);hideBusy();status.textContent='Richiesta pronta: incollala nella chat che si è aperta.';}
- catch(e){hideBusy();status.textContent='Apri ChatGPT e incolla la richiesta. Se necessario usa “Copia richiesta”.';}
- window.open('https://chatgpt.com/','_blank','noopener');
-});
-field.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('search').click();});
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+$("showResult").onclick=()=>{
+ const raw=$("resultInput").value.trim();if(!raw){alert("Incolla prima il risultato della ricerca.");return}
+ const pairs=parseResult(raw);finalText=pairs.map(p=>p.join("\t")).join("\n");
+ $("resultTitle").textContent="Risultato della ricerca"+($("comune").value.trim()?" · "+$("comune").value.trim():"");
+ let html="<table><thead><tr><th>Voce</th><th>Dato</th></tr></thead><tbody>";
+ for(const [a,b] of pairs)html+="<tr><td>"+escapeHtml(a)+"</td><td>"+escapeHtml(b).replace(/\n/g,"<br>")+"</td></tr>";
+ $("tableArea").innerHTML=html+"</tbody></table>";$("outputPanel").classList.remove("hidden");$("outputPanel").scrollIntoView({behavior:"smooth"});
+};
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("clearResult").onclick=()=>{$("resultInput").value="";$("outputPanel").classList.add("hidden");};
+$("pdf").onclick=()=>window.print();
+$("copyResult").onclick=async()=>{if(await copyText(finalText))alert("Risultato copiato.");else alert("Seleziona e copia manualmente la tabella.");};
+$("whatsapp").onclick=()=>{const t=encodeURIComponent("Ricerca Comune "+$("comune").value+"\n\n"+finalText);window.open("https://wa.me/?text="+t,"_blank","noopener");};
+$("email").onclick=()=>{const subject=encodeURIComponent("Ricerca Comune "+$("comune").value);const body=encodeURIComponent("Ricerca Comune "+$("comune").value+"\n\n"+finalText);location.href="mailto:?subject="+subject+"&body="+body;};
+$("comune").addEventListener("keydown",e=>{if(e.key==="Enter")$("prepare").click()});
+if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 </script>
 </body></html>
