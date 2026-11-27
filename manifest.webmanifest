@@ -1,9 +1,10 @@
 {
   "name": "Ricerche Comuni Realized",
   "short_name": "Ricerche Comuni",
-  "start_url": "./index.html",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f3f6fa",
+  "background_color": "#edf2f7",
   "theme_color": "#17365d",
-  "description": "Interfaccia rapida per preparare ricerche sui Comuni tramite ChatGPT."
+  "icons": []
 }

@@ -1,13 +1,22 @@
-RICERCHE COMUNI REALIZED
+RICERCHE COMUNI REALIZED — NUOVA VERSIONE
 
-Questa è una prima versione leggera dell'interfaccia.
-- Inserisci il Comune.
-- Premi "Prepara ricerca con ChatGPT".
-- La richiesta viene copiata e si apre ChatGPT.
-- Incolla la richiesta nella chat e inviala.
+Contenuto:
+- index.html: interfaccia completa
+- manifest.webmanifest: configurazione installazione PWA
+- sw.js: cache e supporto offline essenziale
 
-Per installarla come PWA su PC e Android, i file devono essere pubblicati su un hosting HTTPS.
-Questa versione non archivia le ricerche e non usa una API a pagamento.
-La condivisione del risultato (WhatsApp/email/PDF) avviene da ChatGPT.
+Pubblicazione GitHub Pages:
+1. Aprire il repository ricerche-comuni-realized.
+2. Sostituire il contenuto dei file index.html, manifest.webmanifest e sw.js con quelli di questo ZIP (caricare anche eventuali file aggiornati).
+3. Confermare le modifiche (Commit changes).
+4. In Actions verificare che "Deploy static content to Pages" termini con esito verde.
+5. Aprire: https://ingdemeopaolo80.github.io/ricerche-comuni-realized/
 
-Nota: la copia automatica negli appunti può richiedere un sito HTTPS e il permesso del browser.
+Uso:
+1. Inserire il Comune e premere "Prepara ricerca completa".
+2. Copiare la richiesta, aprire ChatGPT e inviarla.
+3. Copiare la risposta e incollarla nell'area "Incolla il risultato".
+4. Premere "Visualizza risultato".
+5. Usare "Esporta PDF / Stampa", "Condividi WhatsApp" o "Invia email".
+
+Nota: senza API a pagamento, la ricerca viene eseguita manualmente in ChatGPT. L'app non riceve automaticamente la risposta da ChatGPT; l'utente la incolla nell'area risultati. Il pulsante PDF apre la finestra di stampa del dispositivo, da cui si può scegliere Salva come PDF.
