@@ -1,0 +1,13 @@
+RICERCHE COMUNI REALIZED
+
+Questa è una prima versione leggera dell'interfaccia.
+- Inserisci il Comune.
+- Premi "Prepara ricerca con ChatGPT".
+- La richiesta viene copiata e si apre ChatGPT.
+- Incolla la richiesta nella chat e inviala.
+
+Per installarla come PWA su PC e Android, i file devono essere pubblicati su un hosting HTTPS.
+Questa versione non archivia le ricerche e non usa una API a pagamento.
+La condivisione del risultato (WhatsApp/email/PDF) avviene da ChatGPT.
+
+Nota: la copia automatica negli appunti può richiedere un sito HTTPS e il permesso del browser.
